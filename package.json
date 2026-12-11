@@ -8,6 +8,6 @@
     "start": "npm run start --prefix backend"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   }
 }
