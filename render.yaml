@@ -1,0 +1,20 @@
+# One-click deploy on Render (free plan): Dashboard -> New -> Blueprint -> pick this repo.
+# One service serves both the API/Socket.io and the built React app.
+services:
+  - type: web
+    name: chat-app
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI          # MongoDB Atlas connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO_DATA       # adds 15 sample users to an empty database
+        value: "true"
+      - key: DEMO_PASSWORD        # password for the sample users (6+ chars)
+        sync: false
